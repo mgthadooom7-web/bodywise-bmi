@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="description" content="A simple, private BMI calculator to help you understand your body mass index.">
+  <title>Bodywise — BMI Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Bodywise home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 12h2l1.2-2.3 1.6 4.6 1.1-2.3h1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>bodywise</span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> Your information stays private</span>
+    </header>
+
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A clearer picture of your health</p>
+        <h1 id="page-title">Small steps.<br><span>Better wellbeing.</span></h1>
+        <p class="intro">Get a quick estimate of your body mass index. Enter a few details to see where you fall and what your number means.</p>
+        <div class="hero-footnote"><span class="info-icon" aria-hidden="true">i</span><span>Your details are calculated on this device and never stored.</span></div>
+      </div>
+
+      <section class="calculator-card" aria-label="BMI calculator">
+        <div class="card-heading">
+          <div><p class="card-kicker">YOUR DETAILS</p><h2>Let’s get started</h2></div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M4 8h16M6 8l-3 7h6L6 8Zm12 0-3 7h6l-3-7Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="unit-switch" role="group" aria-label="Measurement units"><button type="button" class="unit-option is-active" data-unit="metric" aria-pressed="true">Metric <span>cm · kg</span></button><button type="button" class="unit-option" data-unit="us" aria-pressed="false">US <span>in · lb</span></button></div>
+        <form id="bmi-form" novalidate>
+          <div class="field-grid">
+            <div class="field field-full">
+              <label for="height">Height</label>
+              <div class="input-wrap"><input id="height" name="height" type="number" inputmode="decimal" min="1" max="300" step="any" placeholder="e.g. 165" aria-describedby="height-error"><span class="unit" id="height-unit">cm</span></div>
+              <p class="field-error" id="height-error"></p>
+            </div>
+            <div class="field field-full">
+              <label for="weight">Weight</label>
+              <div class="input-wrap"><input id="weight" name="weight" type="number" inputmode="decimal" min="1" max="500" step="any" placeholder="e.g. 60" aria-describedby="weight-error"><span class="unit" id="weight-unit">kg</span></div>
+              <p class="field-error" id="weight-error"></p>
+            </div>
+            <div class="field">
+              <label for="age">Age <span class="optional-label">optional</span></label>
+              <div class="input-wrap"><input id="age" name="age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="For age guidance" aria-describedby="age-error"><span class="unit">years</span></div>
+              <p class="field-error" id="age-error"></p>
+            </div>
+          </div>
+          <button class="submit-button" type="submit"><span>Calculate my BMI</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </form>
+        <p class="card-privacy"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8 13 4v3.3c0 3-2.1 5.6-5 6.9-2.9-1.3-5-3.9-5-6.9V4l5-2.2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="m5.8 7.8 1.5 1.5 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Your details are never saved</p>
+      </section>
+    </section>
+
+    <section class="result-card" id="result" aria-live="polite" aria-atomic="true" hidden>
+      <div class="result-top"><span class="result-eyebrow">Your BMI result</span><button type="button" class="reset-button" id="reset-button">Start over <span aria-hidden="true">↻</span></button></div>
+      <div class="result-main"><div class="result-number"><span id="bmi-value">—</span><small>BMI</small></div><div class="result-status"><span class="result-dot"></span><div><span class="result-label" id="result-label">—</span><p id="result-detail">—</p></div></div></div>
+      <div class="bmi-scale" aria-label="BMI scale"><div class="scale-row"><span>Underweight</span><span>Healthy</span><span>Overweight</span><span>Obesity</span></div><div class="scale-track"><span class="scale-segment under"></span><span class="scale-segment normal"></span><span class="scale-segment over"></span><span class="scale-segment obese"></span><span id="scale-marker" class="scale-marker" aria-hidden="true"></span></div></div>
+      <div class="healthy-range"><span class="range-icon" aria-hidden="true">✦</span><div><strong>Healthy weight range for your height</strong><span id="healthy-range-value">—</span></div></div>
+      <div id="age-notice" class="notice age-notice" hidden><span class="notice-icon" aria-hidden="true">!</span><p>BMI categories are interpreted differently for people under 18. Please speak with a healthcare professional for guidance.</p></div>
+      <div class="notice medical-notice"><span class="notice-icon" aria-hidden="true">i</span><p>This result is for general information only and is not a diagnosis. If you have concerns, talk with a healthcare professional.</p></div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="guide-title">
+      <div class="guide-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> A quick guide</p><h2 id="guide-title">What does BMI mean?</h2></div><p class="guide-intro">BMI is a simple measure that compares your weight with your height. It can be a useful starting point for a health conversation.</p></div>
+      <div class="guide-grid">
+        <article class="guide-item"><span class="guide-index">01</span><div class="guide-content"><span class="guide-name"><i class="guide-dot dot-under"></i> Underweight</span><span class="guide-range">Below 18.5</span></div><span class="guide-arrow" aria-hidden="true">↗</span></article>
+        <article class="guide-item"><span class="guide-index">02</span><div class="guide-content"><span class="guide-name"><i class="guide-dot dot-normal"></i> Healthy range</span><span class="guide-range">18.5 – 24.9</span></div><span class="guide-arrow" aria-hidden="true">↗</span></article>
+        <article class="guide-item"><span class="guide-index">03</span><div class="guide-content"><span class="guide-name"><i class="guide-dot dot-over"></i> Overweight</span><span class="guide-range">25 – 29.9</span></div><span class="guide-arrow" aria-hidden="true">↗</span></article>
+        <article class="guide-item"><span class="guide-index">04</span><div class="guide-content"><span class="guide-name"><i class="guide-dot dot-obese"></i> Obesity</span><span class="guide-range">30 and above</span></div><span class="guide-arrow" aria-hidden="true">↗</span></article>
+      </div>
+      <p class="guide-caption"><span aria-hidden="true">✳</span> BMI is an estimate and does not reflect every aspect of individual health.</p>
+    </section>
+
+    <footer class="footer"><a class="footer-brand" href="#top"><span class="footer-mark" aria-hidden="true">✳</span> bodywise</a><span>Take good care of yourself.</span><span>© 2026</span></footer>
+  </main>
+</body>
+</html>
